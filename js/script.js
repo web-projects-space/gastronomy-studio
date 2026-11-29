@@ -530,10 +530,13 @@ if (openRecipesMenuBtn && burgerBtn && navGroup) {
         // 2. Закрываем все открытые аккордеоны (например, Контакты)
         allDropdowns.forEach(dropdown => dropdown.classList.remove('open'));
 
-        // 3. Находим именно аккордеон с Рецептами и открываем только его
+        // 3. Находим аккордеон с Рецептами (RU и EN) и открываем только его
         allDropdowns.forEach(dropdown => {
             const toggleBtn = dropdown.querySelector('.dropdown-toggle');
-            if (toggleBtn && toggleBtn.textContent.includes('Рецепты')) {
+            if (!toggleBtn) return;
+
+            const label = toggleBtn.textContent.trim().toLowerCase();
+            if (label.includes('рецепты') || label.includes('recipes')) {
                 dropdown.classList.add('open');
             }
         });
